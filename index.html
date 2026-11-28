@@ -4,52 +4,138 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#1a120b">
+<meta name="theme-color" content="#121212">
 <title>Join the Jam</title>
-<link href="https://fonts.googleapis.com/css2?family=Limelight&family=Oswald:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;
-  font-family:Oswald,'Arial Narrow',sans-serif;color:#f1e3c6;
-  background:radial-gradient(120% 90% at 50% 0%,#4a2e1a,#1a120b 70%)}
-.cabinet{width:100%;max-width:400px;text-align:center;padding:28px 22px 30px;border-radius:22px;
-  background:linear-gradient(#2d2118,#1d150f);border:3px solid #9b7a45;
-  box-shadow:0 0 0 7px #120c07,0 24px 60px #000c,inset 0 0 40px #0008}
-h1{font-family:Limelight,Georgia,serif;font-weight:400;font-size:2.5rem;color:#ffcf7a;text-shadow:0 0 18px #ff9d2e80}
-.deck{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:24px auto}
-.disc{width:100%;height:100%;border-radius:50%;
-  background:radial-gradient(circle,#0000 0 31%,#0006 31.5% 32%,#0000 32.5%),
-    repeating-radial-gradient(circle,#111 0 2px,#1c1c1c 3px 4px);box-shadow:0 10px 28px #000a}
-.label{position:absolute;inset:33%;border-radius:50%;background:conic-gradient(#d9762b,#e9b44c,#b9462b,#d9762b)}
-.label:after{content:"";position:absolute;inset:44%;border-radius:50%;background:#1a120b}
-.shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 20deg,#0000,#fff2 40deg,#0000 90deg 180deg,#fff2 220deg,#0000 270deg)}
-.live .disc,.live .label{animation:spin 2.6s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.status{display:flex;align-items:center;justify-content:center;gap:10px;letter-spacing:.18em;text-transform:uppercase;font-size:.85rem}
-.lamp{width:12px;height:12px;border-radius:50%;background:#5a4a38}
-.live .lamp{background:#ff8a2a;box-shadow:0 0 12px 3px #ff8a2a99}
-a.btn{display:none;margin-top:22px;padding:16px;border-radius:12px;text-decoration:none;font-weight:600;
-  font-size:1.35rem;letter-spacing:.14em;text-transform:uppercase;color:#2a1a08;
-  background:linear-gradient(#ffe0a0,#d9a24a);border:1px solid #fff0cc;box-shadow:0 5px 0 #7d5a26,0 10px 22px #000a}
-a.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #7d5a26}
-.live a.btn{display:block}
-.note{margin-top:18px;color:#c4ae88;font-size:.95rem;line-height:1.5}
-@media(prefers-reduced-motion:reduce){.live .disc,.live .label{animation:none}}
+:root{--accent:#1ed760;--top:#2a2a2a;--art1:#1ed760;--art2:#0b5c2c}
+body{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;overflow-x:hidden;color:#fff;
+  font-family:Figtree,system-ui,sans-serif;background:linear-gradient(var(--top),#121212 62%) #121212}
+main{position:relative;z-index:2;width:100%;max-width:420px;display:flex;flex-direction:column;justify-content:center;
+  padding:46px 24px calc(24px + env(safe-area-inset-bottom))}
+.eyebrow{text-align:center;font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#ffffffb3}
+.art{position:relative;width:min(100%,44vh);aspect-ratio:1;margin:16px auto 22px;border-radius:8px;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--art1),var(--art2));
+  box-shadow:0 20px 50px #000a}
+.icon{font-size:clamp(84px,17vh,150px);line-height:1;padding-bottom:20px;filter:drop-shadow(0 10px 18px #0006)}
+.greet{position:absolute;left:16px;bottom:14px;right:16px;font-weight:800;font-size:1.35rem;text-shadow:0 2px 10px #000b}
+h1{font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+.status{display:flex;align-items:center;gap:8px;margin-top:4px;color:#b3b3b3}
+.bars{display:none;gap:2px;align-items:flex-end;height:14px}
+.bars i{width:3px;height:100%;background:var(--accent);transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:-.5s}.bars i:nth-child(3){animation-delay:-.2s}.bars i:nth-child(4){animation-delay:-.7s}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.progress{height:4px;margin-top:18px;border-radius:2px;background:#ffffff26;overflow:hidden}
+.progress b{display:block;height:100%;width:0;background:var(--accent)}
+.live .progress b{width:35%;animation:slide 2.4s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+a.btn,.idle{margin-top:22px;padding:16px;border-radius:500px;text-align:center;font-weight:800;font-size:1.05rem}
+a.btn{display:none;background:var(--accent);color:#000;text-decoration:none}
+a.btn:active{transform:scale(.97)}
+.idle{border:1px solid #727272;color:#b3b3b3}
+.live .bars{display:flex}.live a.btn{display:block}.live .idle{display:none}
+.live .status{color:var(--accent)}
+.note{margin-top:16px;text-align:center;color:#a7a7a7;font-size:.88rem;line-height:1.5}
+.lights{position:fixed;top:0;left:0;right:0;z-index:3;display:none;justify-content:space-around;height:30px;
+  border-top:2px solid #1f3b24;pointer-events:none}
+.lights.on{display:flex}
+.lights i{width:10px;height:16px;margin-top:2px;border-radius:50%/40% 40% 60% 60%;
+  color:#ff3b3b;background:currentColor;box-shadow:0 0 12px 3px currentColor;animation:twinkle 1.6s ease-in-out infinite}
+.lights i:nth-child(4n+2){color:#1ed760;animation-delay:-.4s}
+.lights i:nth-child(4n+3){color:#ffc53d;animation-delay:-.8s}
+.lights i:nth-child(4n){color:#3d9bff;animation-delay:-1.2s}
+@keyframes twinkle{50%{opacity:.35}}
+#fx{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+#fx span{position:absolute;top:-40px;animation:fall linear infinite}
+#fx.rise span{top:auto;bottom:-40px;animation-name:rise}
+@keyframes fall{to{transform:translate(var(--dx),calc(100vh + 80px)) rotate(var(--r))}}
+@keyframes rise{to{transform:translate(var(--dx),calc(-100vh - 80px)) rotate(var(--r))}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#fx{display:none}}
 </style>
 </head>
 <body>
-<main class="cabinet" id="cab">
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div id="fx" aria-hidden="true"></div>
+<main id="cab">
+  <p class="eyebrow">Listen together</p>
+  <div class="art"><span class="icon" id="icon" aria-hidden="true">&#127925;</span><span class="greet" id="greet"></span></div>
   <h1>The Jam</h1>
-  <div class="deck" aria-hidden="true"><div class="disc"></div><div class="label"></div><div class="shine"></div></div>
-  <div class="status"><span class="lamp"></span><span id="status" role="status">Tuning in</span></div>
+  <div class="status"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="status" role="status">Tuning in</span></div>
+  <div class="progress" aria-hidden="true"><b></b></div>
   <a class="btn" id="join" rel="noopener">Join the Jam</a>
+  <div class="idle">Waiting for a host</div>
   <p class="note" id="note"></p>
 </main>
 <script>
 const MAX_HOURS = 12;
 const LIVE_URL = 'https://api.github.com/repos/Runtime-3rr0r/jam/contents/jam.json';
 
+/* ---------- seasons ---------- */
+// First matching rule wins, using the viewer's date. md = month * 100 + day.
+function seasonFor(date) {
+  const md = (date.getMonth() + 1) * 100 + date.getDate();
+  const nov1 = new Date(date.getFullYear(), 10, 1).getDay();
+  const thanksgiving = 1122 + (4 - nov1 + 7) % 7; // 4th Thursday of November
+  if (md > thanksgiving && md <= 1226) return 'christmas';
+  if (md >= 1227 || md <= 105) return 'newyear';
+  if (md <= 131) return 'winter';
+  if (md <= 214) return 'valentine';
+  if (md < 301) return 'winter';
+  if (md <= 317) return 'stpatrick';
+  if (md <= 531) return 'spring';
+  if (md >= 628 && md <= 705) return 'july4';
+  if (md <= 831) return 'summer';
+  if (md <= 930) return 'autumn';
+  if (md <= 1031) return 'halloween';
+  return 'thanksgiving';
+}
+
+// greeting, cover icon, drifting pieces, page top colour, cover colours, button colour
+const THEMES = {
+  christmas:    ['Merry Christmas', '\u{1F384}', ['❄️', '❄️', '❄️', '\u{1F381}', '⭐'], '#4a1218', '#c8102e', '#0d4f2b', '#1ed760'],
+  newyear:      ['Happy New Year', '\u{1F942}', ['✨', '\u{1F389}', '\u{1F38A}'], '#2b2450', '#b8860b', '#1b1440', '#ffd54a'],
+  winter:       ['Stay warm', '⛄', ['❄️'], '#142f4a', '#3d8bd4', '#0c2340', '#7fd4ff'],
+  valentine:    ["Happy Valentine's", '\u{1F49D}', ['\u{1F497}', '\u{1F339}'], '#4a1430', '#ff4f8b', '#6b0f33', '#ff6fa0'],
+  stpatrick:    ["Happy St. Patrick's", '\u{1F340}', ['☘️', '\u{1FA99}'], '#0f3d22', '#2fbf5f', '#06401f', '#1ed760'],
+  spring:       ['Hello spring', '\u{1F337}', ['\u{1F338}', '\u{1F33C}', '\u{1F98B}'], '#2f3f2c', '#ff9ec4', '#4f9d69', '#8ee66b'],
+  july4:        ['Happy Fourth', '\u{1F386}', ['⭐', '✨', '\u{1F387}'], '#14264d', '#c8102e', '#0a2a66', '#ffffff'],
+  summer:       ['Summer sessions', '\u{1F334}', ['\u{1FAE7}'], '#0d3f4a', '#ffb03a', '#0a8ea0', '#37e0d0'],
+  autumn:       ['Fall sounds', '\u{1F341}', ['\u{1F341}', '\u{1F342}'], '#42270f', '#d9822b', '#6b3410', '#ffab40'],
+  halloween:    ['Happy Halloween', '\u{1F383}', ['\u{1F987}', '\u{1F47B}', '\u{1F36C}'], '#2a1245', '#ff7a18', '#3b0f5c', '#ff8c1a'],
+  thanksgiving: ['Happy Thanksgiving', '\u{1F983}', ['\u{1F342}', '\u{1F341}'], '#45230f', '#c76b24', '#5a2a12', '#ffb347']
+};
+
+let shown;
+// Add ?season=halloween (or any name above) to the address to preview a look.
+function decorate() {
+  const wanted = new URLSearchParams(location.search).get('season');
+  const name = Object.hasOwn(THEMES, wanted) ? wanted : seasonFor(new Date());
+  if (name === shown) return;
+  shown = name;
+  const [greet, icon, bits, top, art1, art2, accent] = THEMES[name];
+  const root = document.documentElement;
+  root.dataset.season = name;
+  for (const [k, v] of [['--top', top], ['--art1', art1], ['--art2', art2], ['--accent', accent]]) root.style.setProperty(k, v);
+  document.querySelector('meta[name=theme-color]').content = top;
+  document.getElementById('greet').textContent = greet;
+  document.getElementById('icon').textContent = icon;
+  const lights = document.getElementById('lights');
+  lights.classList.toggle('on', name === 'christmas');
+  lights.replaceChildren(...Array.from({length: 14}, () => document.createElement('i')));
+  const fx = document.getElementById('fx');
+  fx.className = name === 'summer' ? 'rise' : '';
+  fx.replaceChildren(...Array.from({length: 22}, (_, i) => {
+    const el = document.createElement('span');
+    el.textContent = bits[i % bits.length];
+    const secs = 7 + Math.random() * 9;
+    el.style.cssText = `left:${Math.random() * 94}%;font-size:${10 + Math.random() * 16}px;opacity:${0.35 + Math.random() * 0.5};` +
+      `animation-duration:${secs}s;animation-delay:${-Math.random() * secs}s;--dx:${Math.random() * 80 - 40}px;--r:${Math.random() * 360 - 180}deg`;
+    return el;
+  }));
+}
+
+/* ---------- jam link ---------- */
 // Only Spotify share links are ever followed.
 function safeLink(text) {
   try {
@@ -78,13 +164,16 @@ async function refresh() {
   document.getElementById('cab').classList.toggle('live', !!link);
   const a = document.getElementById('join');
   if (link) a.href = link; else a.removeAttribute('href');
-  document.getElementById('status').textContent = link ? 'On air' : 'No Jam right now';
+  document.getElementById('status').textContent = link ? 'Jam is live' : 'No Jam right now';
   document.getElementById('note').textContent = link
     ? 'Opens in Spotify. Add songs to the queue and they play in the room.'
     : 'Ask a host to start one, then come back to this page.';
 }
-refresh();
-document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+
+function tick() { decorate(); refresh(); }
+tick();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+setInterval(() => { if (!document.hidden) tick(); }, 90000);
 </script>
 </body>
 </html>
