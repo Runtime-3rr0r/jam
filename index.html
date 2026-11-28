@@ -145,21 +145,23 @@ function safeLink(text) {
 }
 
 async function load() {
-  // The API shows an update at once; the published copy is the fallback if it is rate limited.
+  // The API shows an update within a minute; the published copy is the fallback if it is rate limited.
   try {
     const r = await fetch(LIVE_URL, {headers: {Accept: 'application/vnd.github.raw+json'}, cache: 'no-store'});
-    if (r.ok) return await r.json();
+    if (r.ok) return r;
   } catch {}
-  const r = await fetch('jam.json?t=' + Date.now(), {cache: 'no-store'});
-  return r.json();
+  return fetch('jam.json?t=' + Date.now(), {cache: 'no-store'});
 }
 
 async function refresh() {
   let link = null;
   try {
-    const d = await load();
-    const age = (Date.now() - Date.parse(d.at)) / 36e5;
-    if (!(age > MAX_HOURS)) link = safeLink(d.url);
+    const r = await load();
+    // Read just the link, so an oddly formatted date from the phone cannot break the page.
+    const found = (await r.text()).match(/"url"\s*:\s*"([^"\s]*)"/);
+    // Age comes from when GitHub saved the file, not from the phone.
+    const age = (Date.now() - Date.parse(r.headers.get('Last-Modified'))) / 36e5;
+    if (found && !(age > MAX_HOURS)) link = safeLink(found[1].replaceAll('\/', '/'));
   } catch {}
   document.getElementById('cab').classList.toggle('live', !!link);
   const a = document.getElementById('join');
